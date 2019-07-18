@@ -69,6 +69,13 @@ EntityPlayerMP player = /* Votre instance d'EntityPlayerMP */;
 Database db = Databases.getDatabase("ma_db");
 SyncedDatabases.sendDatabaseToPlayer(db, player);
 ```
-:warning: **Comme vous le voyez, cette synchronisation est manuelle, si vous voulez qu'elle soit toujours à jour sur le client, envoyez la base de donnée dès que vous lui apportez une modification, afin de garantir au client une base de donnée identique à celle du serveur** ⚠️ 
+:warning: **Comme vous le voyez, cette synchronisation est manuelle, si vous voulez qu'elle soit toujours à jour sur le client, envoyez la base de donnée dès que vous lui apportez une modification, afin de garantir au client une base de donnée identique à celle du serveur** :warning:
+
+#### Lire les données d'une base de donnée synchronisée depuis le client
+Depuis le client, **vous ne pouvez pas** et ne **devez surtout pas** tenter d'accéder à une base de donnée via Databases.getDatabase(nom). Il faut passer par ClientDatabases.getDatabase(nom).
+A titre d'exemple:
+```JAVA
+DatabaseReadOnly db = ClientDatabases.getDatabase("ma_db");
+```
 
 :warning: Attention, n'essayez pas d'utiliser les méthodes de set de valeurs dans une instance de DatabaseReadOnly, les bases de données client ne sont accessible qu'en lecture. Vous ne pouvez pas écrire dedans ! :warning:
