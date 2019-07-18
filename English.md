@@ -50,4 +50,33 @@ To access **FROM THE CLIENT** to your playerdata, that's it:
 ```JAVA
 DatabaseReadOnly playerData = ClientDatabases.getPersonalPlayerData();
 ```
+## Databases Synchronization
+Unlike player-datas, databases are not automatically synchronized! The client-side doesn't need to know everything! (Even less if you put sensitive information in it!)
+This does not mean that it is not possible, no, it is simply you who must choose which databases to synchronize.
+### Automatic synchronization, for all players
+You can share a database with all players like this:
+```JAVA
+SyncedDatabases.add("ma_db"); // Add a db to the automatic sync.
+SyncedDatabases.remove("ma_db"); // Remove a db from the automatic sync.
+```
+The databases present in will therefore be accessible for reading by all players on the server.
+You can of course as shown above remove a database from this program. Be careful, however, when you remove a database, it is always present on the client in the state it was in before you desynchronized it.
+### Manual synchronization of a database for a defined list of players
+For data security reasons, do you want to make a database accessible by only certain players in particular? Don't worry about it. You can send a database to a specific player like this:
+```JAVA
+EntityPlayerMP player = /* Your EntityPlayerMP instance */;
+Database db = Databases.getDatabase("my_db");
+SyncedDatabases.sendDatabaseToPlayer(db, player);
+```
+:warning: As you can see, this synchronization is manual, if you want it to be always up to date on the client, send the database as soon as you make a modification, in order to guarantee the client a database identical to that of the server :warning:
+
+### Read data from a synchronized database from the client
+From the client, **you cannot** and should not** attempt to access a database via Databases.getDatabase(name). It is necessary to go through ClientDatabases.getDatabase(name).
+As an example:
+```JAVA
+DatabaseReadOnly db = ClientDatabases.getDatabase("ma_db");
+```
+
+***
+
 :warning: Warning: Be careful, do not try to use value set methods in an instance of DatabaseReadOnly, customer databases are only accessible in read mode. You can't write in it! :warning:
