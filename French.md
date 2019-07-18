@@ -46,9 +46,29 @@ Après comme c'est une database comme les autres, vous vous en servez, bah, comm
 Comme dit dans le paragraphe de présentation, SimpleDatabaseManager gère aussi la synchronisation entre le client et le serveur !
 Voici comment l'utiliser;
 ### Synchronisation des playerdatas
-La synchronisation des playerdata est gérée **automatiquement** le clien à accès en lecture au playerdata du joueur lui étant assigné.
+La synchronisation des playerdata est gérée **automatiquement** le client à accès en lecture au playerdata du joueur lui étant assigné.
 Pour accéder **DEPUIS LE CLIENT** à votre playerdata, c'est comme ça:
 ```JAVA
 DatabaseReadOnly playerData = ClientDatabases.getPersonalPlayerData();
 ```
+### Synchronisation des base de données
+Contrairement aux player-datas les base de données ne sont pas synchronisées automatiquement, bah oui ! Le client n'a pas besoin de tout savoir ! (Encore moins si vous y mettez des infos sensibles !)
+Cela ne veut pas pour autant dire que ce n'est pas possible, c'est simplement vous qui devez choisir quelles base de données synchroniser.
+#### Synchronisation automatique, pour tous les joueurs
+Vous pouvez partager une base de donnée à tous les joueurs de la sorte:
+```JAVA
+SyncedDatabases.add("ma_db"); // Ajouter une db à la synchro automatique.
+SyncedDatabases.remove("ma_db"); // Retirer une db de la synchro automatique.
+```
+Les base de données présentes seront donc accessible en lecture par tous les joueurs du serveur.
+Vous pouvez bien entendu comme montré ci-haut retirer une base de donnée de ce programme. Attention toutefois, quand vous retirez une base de donnée, elle est toujours présente sur le client à l'état où elle était avant que vous ne la désynchronisiez.
+#### Synchronisation manuelle d'une base de donnée pour une liste définie de joueur
+Pour des raisons de sécurité de vos données, vous voulez rendre accessible une base de donnée par seulement certains joueurs en particulier ? Pas de souci. Vous pouvez envoyer une base de donnée à un joueur comme ceci:
+```JAVA
+EntityPlayerMP player = /* Votre instance d'EntityPlayerMP */;
+Database db = Databases.getDatabase("ma_db");
+SyncedDatabases.sendDatabaseToPlayer(db, player);
+```
+:warning: **Comme vous le voyez, cette synchronisation est manuelle, si vous voulez qu'elle soit toujours à jour sur le client, envoyez la base de donnée dès que vous lui apportez une modification, afin de garantir au client une base de donnée identique à celle du serveur** ⚠️ 
+
 :warning: Attention, n'essayez pas d'utiliser les méthodes de set de valeurs dans une instance de DatabaseReadOnly, les bases de données client ne sont accessible qu'en lecture. Vous ne pouvez pas écrire dedans ! :warning:
