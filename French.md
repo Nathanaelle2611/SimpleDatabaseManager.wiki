@@ -2,13 +2,13 @@
 Premièrement, télécharger la dernière release de SimpleDatabaseManager et ajoutez-la en dépendance de votre mod. (que ce soit avec gradle ou depuis votre IDE directement)
 Et c'est tout ! Désormais, passons au code:
 
-## Récupérer une base de donnée via son nom
+# Récupérer une base de donnée via son nom
 Premièrement, vous allez devoir get la base de donnée via son nom (la création se fait automatiquement si vous gettez une db inexistante), pour ce faire:
 ```JAVA
 Database db = Databases.getDatabase("votre_database");
 ```
 Nous avons donc créer une instance de notre base de donnée nommée "db".
-## Stocker des valeurs
+# Stocker des valeurs
 C'est bien beau d'avoir une base de donnée, mais elle ne contient pour le moment rien du tout !
 Pour lui assigner des valeurs vous pouvez vous y prendre ainsi:
 ```JAVA
@@ -34,14 +34,14 @@ float f = db.getFloat("floattest"); // f sera égal à 47.9f
 boolean b = db.getBoolean("booleantest"); // b sera égal à true
 ```
 Bien entendu, le nom des variables dans lesquelles vous lisez les valeurs n'a aucune importance (je préfère le préciser, car avec certains :rolling_eyes:
-## Stocker des valeurs dans un joueur
+# Stocker des valeurs dans un joueur
 Comme je vous l'ai dit, chaque joueur possède une database qui lui est dédiée, vous pouvez donc get cette fameuse database comme ceci:
 ```JAVA
 EntityPlayer player = /* Votre instance d'EntityPlayer */;
 Database playerdata = Databases.getPlayerData(player);
 ```
 Après comme c'est une database comme les autres, vous vous en servez, bah, comme les autres. x)
-## Synchronisation des base de données
+# Synchronisation
 Comme dit dans le paragraphe de présentation, SimpleDatabaseManager gère aussi la synchronisation entre le client et le serveur !
 Voici comment l'utiliser;
 ## Synchronisation des playerdatas
