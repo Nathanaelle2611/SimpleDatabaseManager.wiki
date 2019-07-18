@@ -22,7 +22,7 @@ db.setBoolean("booleantest", true);
 Simple ? Non ?
 En fait, c'est un peu comme les HashMap, ça fonctionne avec un système de valeur, assignée à une clé.
 Toutes les méthodes de set contienne en premier argument la clé, et en deuxième argument la valeur ! 
-## Lire des valeurs
+# Lire des valeurs
 Bon, maintenant qu'on sait stocker des valeurs, il faut bien savoir les récupérer... Sinon le système serait inutile.
 Et bien c'est tout simple:
 ```JAVA
@@ -68,9 +68,9 @@ EntityPlayerMP player = /* Votre instance d'EntityPlayerMP */;
 Database db = Databases.getDatabase("ma_db");
 SyncedDatabases.sendDatabaseToPlayer(db, player);
 ```
-:warning: **Comme vous le voyez, cette synchronisation est manuelle, si vous voulez qu'elle soit toujours à jour sur le client, envoyez la base de donnée dès que vous lui apportez une modification, afin de garantir au client une base de donnée identique à celle du serveur** :warning:
+:warning: Comme vous le voyez, cette synchronisation est manuelle, si vous voulez qu'elle soit toujours à jour sur le client, envoyez la base de donnée dès que vous lui apportez une modification, afin de garantir au client une base de donnée identique à celle du serveur :warning:
 
-### Lire les données d'une base de donnée synchronisée depuis le client
+##= Lire les données d'une base de donnée synchronisée depuis le client
 Depuis le client, **vous ne pouvez pas** et ne **devez surtout pas** tenter d'accéder à une base de donnée via Databases.getDatabase(nom). Il faut passer par ClientDatabases.getDatabase(nom).
 A titre d'exemple:
 ```JAVA
