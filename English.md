@@ -1,5 +1,18 @@
 # But ? What do this work ?
-First, download the latest release of SimpleDatabaseManager and add it depending on your mod. (either with gradle or from your IDE directly)
+To use the lib, you must add it to your project.
+To do this nothing simpler, you can go by gradle.
+Edit your `build.gradle` to add it:
+```GROOVY
+repositories{
+    maven{
+        name = "CurseForge"
+        url = "https://minecraft.curseforge.com/api/maven/"
+    }
+}
+dependencies {
+    compile 'simpledatabasemanager:simpledatabasemanager:1.0'
+}
+```
 And that's all! From now on, let's move on to the code:
 
 # Get a database by his name
