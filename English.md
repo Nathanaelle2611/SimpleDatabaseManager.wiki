@@ -10,7 +10,8 @@ repositories{
     }
 }
 dependencies {
-    compile 'simpledatabasemanager:simpledatabasemanager:1.0'
+    compile 'simpledatabasemanager:simpledatabasemanager:VERSION' 
+    //For example: compile 'simpledatabasemanager:simpledatabasemanager:1.0' 
 }
 ```
 And that's all! From now on, let's move on to the code:
