@@ -1,5 +1,18 @@
 # Mais ? Comment ça marche ?
-Premièrement, télécharger la dernière release de SimpleDatabaseManager et ajoutez-la en dépendance de votre mod. (que ce soit avec gradle ou depuis votre IDE directement)
+Pour utiliser la lib, vous devez l'ajouter à votre projet.
+Pour ce faire rien de plus simple, vous pouvez passer par gradle.
+Editez votre `build.gradle` pour y ajouter:
+```GROOVY
+repositories{
+    maven{
+        name = "CurseForge"
+        url = "https://minecraft.curseforge.com/api/maven/"
+    }
+}
+dependencies {
+    compile 'simpledatabasemanager:simpledatabasemanager:1.0'
+}
+```
 Et c'est tout ! Désormais, passons au code:
 
 # Récupérer une base de donnée via son nom
