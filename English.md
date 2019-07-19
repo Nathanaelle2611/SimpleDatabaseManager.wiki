@@ -1,4 +1,4 @@
-# But ? What do this work ?
+# But ? What does this work ?
 To use the lib, you must add it to your project.
 To do this nothing simpler, you can go by gradle.
 Edit your `build.gradle` to add it:
