@@ -41,11 +41,10 @@ Bon, maintenant qu'on sait stocker des valeurs, il faut bien savoir les récupé
 Et bien c'est tout simple:
 ```JAVA
 Database db = Databases.getDatabase("votre_database");
-String str = db.getString("stringtest"); // str sera égal à "mon string de test"
-int entier = db.getInteger("integertest"); // entier sera égal à 3
-double d = db.getDouble("doubletest"); // d sera égal à 2.0
-float f = db.getFloat("floattest"); // f sera égal à 47.9f
-boolean b = db.getBoolean("booleantest"); // b sera égal à true
+String str = db.get("stringtest").asString(); // str sera égal à "mon string de test"
+int entier = db.get("integertest").asInteger(); // entier sera égal à 3
+double d = db.get("doubletest").asDouble(); // d sera égal à 2.0
+float f = db.get("floattest").asFloat(); // f sera égal à 47.9f
 ```
 Bien entendu, le nom des variables dans lesquelles vous lisez les valeurs n'a aucune importance (je préfère le préciser, car avec certains :rolling_eyes:
 # Stocker des valeurs dans un joueur
