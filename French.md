@@ -32,7 +32,6 @@ db.setString("stringtest", "mon string de test");
 db.setInteger("integertest", 3);
 db.setDouble("doubletest", 2.0);
 db.setFloat("floattest", 47.9f);
-db.setBoolean("booleantest", true);
 ```
 Simple ? Non ?
 En fait, c'est un peu comme les HashMap, ça fonctionne avec un système de valeur, assignée à une clé.
