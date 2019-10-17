@@ -11,9 +11,10 @@ repositories{
 }
 dependencies {
     compile 'simpledatabasemanager:simpledatabasemanager:VERSION'
-    //For example: compile 'simpledatabasemanager:simpledatabasemanager:1.0' 
+    //For example: compile 'simpledatabasemanager:simpledatabasemanager:2.0:BETA'
 }
 ```
+Veillez à bien remplacer les "-" dans le numéro de version par des ":".
 Et c'est tout ! Désormais, passons au code:
 
 # Récupérer une base de donnée via son nom
