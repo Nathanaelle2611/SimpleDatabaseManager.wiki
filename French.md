@@ -11,7 +11,7 @@ repositories{
 }
 dependencies {
     compile 'simpledatabasemanager:simpledatabasemanager:VERSION'
-    //For example: compile 'simpledatabasemanager:simpledatabasemanager:2.0:BETA'
+    //For example: compile 'simpledatabasemanager:simpledatabasemanager:2.0'
 }
 ```
 Veillez à bien remplacer les "-" dans le numéro de version par des ":".
